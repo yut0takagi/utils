@@ -4,6 +4,8 @@
 
 ## 使い方
 
+Python 3.13 で使います（CI も 3.13 で確かめています）。依存は `requirements.txt` だけに書きます。
+
 ```bash
 cd tools/pdf-unlock
 pip install -r requirements.txt
