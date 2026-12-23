@@ -1,0 +1,19 @@
+[project]
+name = "takachanman-utils"
+version = "0.1.0"
+description = "アプリで使い回す小さな関数集（日付・数値・日本語・検証など）。標準ライブラリだけで動く"
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=9.2.0"]
+
+[build-system]
+requires = ["uv_build>=0.11.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "takachanman_utils"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

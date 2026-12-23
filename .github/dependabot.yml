@@ -1,10 +1,30 @@
 # 依存の更新。月 1 回、エコシステムごとに 1 本の PR にまとめ、公開から 7 日たった版だけを出す。
-# takachanman-ci の scripts/add_ci.py が書いた
+# 関数集は実行時の依存を持たないので、上がるのは開発用の道具（pytest・typescript・vitest）だけ
 version: 2
 updates:
+  - package-ecosystem: "uv"
+    directories:
+      - "/python"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      uv:
+        patterns: ["*"]
+  - package-ecosystem: "npm"
+    directories:
+      - "/typescript"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      npm:
+        patterns: ["*"]
   - package-ecosystem: "pip"
     directories:
-      - "/"
+      - "/tools/pdf-unlock"
     schedule:
       interval: monthly
     cooldown:

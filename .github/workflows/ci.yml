@@ -1,4 +1,4 @@
-# 共通の CI（yut0takagi/takachanman-ci）を呼ぶ。takachanman-ci の scripts/add_ci.py が書いた
+# 共通の CI（yut0takagi/takachanman-ci）を呼ぶ。関数集は python/ と typescript/ の 2 つ、PDF の道具は tools/pdf-unlock/
 name: ci
 
 on:
@@ -17,7 +17,31 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # 関数集の Python 版。対応する最も古い版（pyproject.toml の requires-python）で回す
   python:
     uses: yut0takagi/takachanman-ci/.github/workflows/python.yml@v1
     with:
+      working-directory: python
+      python-version: "3.10"
+
+  # 関数集の TypeScript 版。package.json の build・lint（型検査）・test を回す
+  node:
+    uses: yut0takagi/takachanman-ci/.github/workflows/node.yml@v1
+    with:
+      working-directory: typescript
+
+  # 入口のファイル（__init__.py・index.ts）と一覧（docs/catalog.md）が catalog.json と食い違っていないか
+  catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 scripts/gen_entrypoints.py --check
+
+  pdf-unlock:
+    uses: yut0takagi/takachanman-ci/.github/workflows/python.yml@v1
+    with:
+      working-directory: tools/pdf-unlock
       python-version: "3.13"

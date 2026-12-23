@@ -1,0 +1,24 @@
+{
+  "category": "runtime",
+  "cases": [
+    {"fn": "sha256_hex", "args": [""], "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "note": "NIST FIPS 180-4 の例（空文字列）"},
+    {"fn": "sha256_hex", "args": ["abc"], "expected": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "note": "NIST の例（1 ブロック）"},
+    {"fn": "sha256_hex", "args": ["abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"], "expected": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1", "note": "NIST の例（448 ビット、パディングで 2 ブロックになる）"},
+    {"fn": "sha256_hex", "args": ["日本語"], "expected": "77710aedc74ecfa33685e33a6c7df5cc83004da1bdcef7fb280f5c2b2e97e0a5", "note": "UTF-8 で 3 バイトの文字"},
+    {"fn": "sha256_hex", "args": ["😀"], "expected": "f0443a342c5ef54783a111b51ba56c938e474c32324d90c3a60c9c8e3a37e2d9", "note": "UTF-8 で 4 バイトの文字（サロゲートペア）"},
+    {"fn": "sha256_hex", "args": ["\ud800"], "raises": true, "note": "対になっていないサロゲートは UTF-8 にできない"},
+    {"fn": "sha256_hex", "args": [123], "raises": true},
+
+    {"fn": "backoff_delays", "args": [3], "expected": [1, 2, 4]},
+    {"fn": "backoff_delays", "args": [0], "expected": []},
+    {"fn": "backoff_delays", "args": [5], "kwargs": {"base": 0.5, "factor": 3, "max_delay": 10}, "expected": [0.5, 1.5, 4.5, 10, 10]},
+    {"fn": "backoff_delays", "args": [4], "kwargs": {"base": 1, "factor": 1.5}, "expected": [1, 1.5, 2.25, 3.375]},
+    {"fn": "backoff_delays", "args": [4], "kwargs": {"base": 0.1}, "expected": [0.1, 0.2, 0.4, 0.8]},
+    {"fn": "backoff_delays", "args": [3], "kwargs": {"base": 2, "factor": 1}, "expected": [2, 2, 2]},
+    {"fn": "backoff_delays", "args": [3], "kwargs": {"max_delay": 0}, "expected": [0, 0, 0]},
+    {"fn": "backoff_delays", "args": [-1], "raises": true},
+    {"fn": "backoff_delays", "args": [2.5], "raises": true},
+    {"fn": "backoff_delays", "args": [true], "raises": true},
+    {"fn": "backoff_delays", "args": [3], "kwargs": {"base": -1}, "raises": true}
+  ]
+}
